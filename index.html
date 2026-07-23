@@ -459,6 +459,62 @@ a{color:inherit}
 .avatar-edit .big{width:96px;height:96px;font-size:34px}
 .avatar-edit .cam{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-green);border:3px solid var(--surface)}
 .avatar-edit .cam .svgi{width:16px;height:16px}
+
+/* ---------- Daily tracker ---------- */
+.food-entry{display:flex;gap:10px;margin-top:6px}
+.food-entry input{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;outline:none;box-shadow:var(--shadow-sm);font-size:14.5px}
+.food-entry input:focus{border-color:var(--green)}
+.food-entry button{width:52px;flex:0 0 52px;border-radius:14px;background:var(--green);color:#fff;box-shadow:var(--shadow-green);display:grid;place-items:center}
+.food-entry button:active{transform:scale(.94)}
+.food-entry button .svgi{width:24px;height:24px;stroke-width:2.6}
+.food-entry button.busy{opacity:.7;pointer-events:none}
+.spin{animation:spin 1s linear infinite}
+
+.coach{border-radius:var(--r-lg);padding:16px;margin-top:12px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--shadow-sm);animation:cardIn .45s var(--ease) both}
+.coach .ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 42px}
+.coach.go{background:var(--green-soft)} .coach.go .ci{background:var(--green);color:#fff}
+.coach.mid{background:rgba(245,158,11,.12)} .coach.mid .ci{background:var(--amber);color:#fff}
+.coach.done{background:radial-gradient(120% 120% at 100% 0%,#34D57F,var(--green-700));color:#fff} .coach.done .ci{background:rgba(255,255,255,.22);color:#fff}
+.coach .ct{font-weight:800;font-size:15.5px}
+.coach .cd{font-size:13px;margin-top:3px;line-height:1.5;opacity:.95}
+
+.donut-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.donut{background:var(--surface);border-radius:var(--r);padding:14px 12px;box-shadow:var(--shadow-sm);border:1px solid var(--line-2);display:flex;flex-direction:column;align-items:center;text-align:center;animation:cardIn .5s var(--ease) both}
+.ring{position:relative;width:104px;height:104px}
+.ring svg{width:104px;height:104px}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ring .center .svgi{width:18px;height:18px}
+.ring .center b{font-size:19px;font-weight:800;font-family:var(--font-display);line-height:1}
+.donut .name{font-weight:700;font-size:13.5px;margin-top:9px}
+.donut .amt{font-size:11.5px;color:var(--muted);margin-top:1px}
+
+.food-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-sm);margin-top:8px;animation:cardIn .4s var(--ease) both}
+.food-item .fi{width:34px;height:34px;border-radius:10px;background:var(--green-soft);color:var(--green-700);display:grid;place-items:center;flex:0 0 34px}
+.food-item .fmeta{flex:1;min-width:0}
+.food-item .ft{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.food-item .fs{font-size:11.5px;color:var(--muted)}
+.food-item .fx{color:var(--muted);width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:0 0 32px}
+.food-item .fx .svgi{width:16px;height:16px}
+
+.days-strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 6px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.day-chip{flex:0 0 auto;width:58px;text-align:center}
+.day-chip .ring{width:50px;height:50px;margin:0 auto}
+.day-chip .ring svg{width:50px;height:50px}
+.day-chip .ring .center b{font-size:12px}
+.day-chip .dl{font-size:10.5px;color:var(--muted);margin-top:5px;font-weight:700;text-transform:capitalize}
+.day-chip.hit .dl{color:var(--green-600)}
+
+.weigh-card{background:var(--surface);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-md);border:1px solid var(--line-2);margin-top:14px}
+.weigh-top{display:flex;align-items:center;gap:12px}
+.weigh-top .wi{width:44px;height:44px;border-radius:13px;background:rgba(59,130,246,.14);color:#2563EB;display:grid;place-items:center;flex:0 0 44px}
+.weigh-top .wv{font-size:22px;font-weight:800;font-family:var(--font-display);line-height:1}
+.weigh-top .wl{font-size:12px;color:var(--muted)}
+.weigh-prog{height:9px;border-radius:6px;background:var(--line-2);margin:14px 0 8px;overflow:hidden}
+.weigh-prog > i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-600));border-radius:6px;transition:width .8s var(--ease)}
+.weigh-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600}
+.weigh-note{font-size:12.5px;margin-top:12px;display:flex;align-items:center;gap:7px}
+.weigh-note.due{color:var(--amber);font-weight:700}
+.weigh-note .svgi{width:15px;height:15px;flex:0 0 15px}
 </style>
 </head>
 <body>
@@ -524,6 +580,17 @@ a{color:inherit}
     </div>
 
     <div id="metaResult"></div>
+
+    <div id="consumoWrap" style="display:none">
+      <div class="section-title">O que você consumiu hoje</div>
+      <div class="food-entry">
+        <input id="foodInput" placeholder="Ex: 2 pães com ovo e 1 copo de água" onkeydown="if(event.key==='Enter')addFood()"/>
+        <button id="foodAddBtn" onclick="addFood()" aria-label="Adicionar"></button>
+      </div>
+      <div id="foodDynamic"></div>
+      <div class="section-head"><h3>Últimos dias</h3></div>
+      <div class="days-strip" id="daysHistory"></div>
+    </div>
   </section>
 
   <!-- ==================== RESULT ==================== -->
@@ -685,7 +752,8 @@ a{color:inherit}
    ============================================================ */
 const LS = {
   hist:'ns_history', key:'ns_gemini_key', model:'ns_gemini_model',
-  theme:'ns_theme', profile:'ns_profile', demo:'ns_demo', meta:'ns_meta'
+  theme:'ns_theme', profile:'ns_profile', demo:'ns_demo', meta:'ns_meta',
+  intake:'ns_intake', weights:'ns_weights'
 };
 let state = {
   history: JSON.parse(localStorage.getItem(LS.hist) || '[]'),
@@ -695,6 +763,8 @@ let state = {
   track: null,
   profile: JSON.parse(localStorage.getItem(LS.profile) || '{"name":"","email":"","phone":"","age":"","sex":"","photo":""}'),
   meta: JSON.parse(localStorage.getItem(LS.meta) || '{"altura":"","peso":"","pesoIdeal":"","goal":"emagrecimento"}'),
+  intake: JSON.parse(localStorage.getItem(LS.intake) || '{}'),
+  weights: JSON.parse(localStorage.getItem(LS.weights) || '[]'),
 };
 
 /* -------- helpers -------- */
@@ -732,7 +802,10 @@ const ICONS={
   pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/>',
-  scale:'<path d="M12 3v3"/><circle cx="12" cy="7" r="1.4"/><path d="M5 8h14l2 8a5 5 0 0 1-18 0z"/><path d="M8 16h8"/>'
+  scale:'<path d="M12 3v3"/><circle cx="12" cy="7" r="1.4"/><path d="M5 8h14l2 8a5 5 0 0 1-18 0z"/><path d="M8 16h8"/>',
+  plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
+  trash:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/>',
+  spinner:'<circle cx="12" cy="12" r="9" stroke-dasharray="42 20"/>'
 };
 function svgi(name,cls){return `<svg class="svgi${cls?' '+cls:''}" viewBox="0 0 24 24">${ICONS[name]||''}</svg>`;}
 
@@ -1473,6 +1546,7 @@ function renderMeta(){
 function onMetaInput(){
   const m=state.meta;
   m.altura=$('#mAltura').value; m.peso=$('#mPeso').value; m.pesoIdeal=$('#mPesoIdeal').value;
+  if(!m.startPeso && +m.peso>0)m.startPeso=m.peso;
   saveMeta();
   updateMetaResult();
 }
@@ -1485,27 +1559,22 @@ function updateMetaResult(){
   seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===m.goal));
 
   if(!metaHasData()){
+    $('#consumoWrap').style.display='none';
     $('#metaResult').innerHTML=`<div class="card" style="margin-top:16px;text-align:center;color:var(--muted)">
       <div class="tip-ic" style="margin:0 auto 10px">${svgi('scale')}</div>
       <div style="font-weight:700;color:var(--ink-2)">Preencha altura, peso e meta</div>
-      <div style="font-size:13px;margin-top:4px">Vamos calcular quanta água, proteína, carboidrato e fibra você precisa por dia.</div>
+      <div style="font-size:13px;margin-top:4px">Vamos calcular quanta água, proteína, carboidrato e fibra você precisa por dia — e acompanhar seu consumo.</div>
     </div>`;
     return;
   }
   const r=computeMeta();
   const noProfile=!(state.profile.age&&state.profile.sex);
   $('#metaResult').innerHTML=`
+    ${weightCard()}
     <div class="eta-card">
       <div class="eta-ic">${svgi('clock')}</div>
       <div><div class="big">${r.days===0?'Meta batida! 🎉':'~'+r.days+' dias'}</div>
       <div class="lbl">${r.days===0?'Você já está no peso ideal':'para chegar a '+m.pesoIdeal+' kg ('+ (r.diff.toFixed ? r.diff.toFixed(1):r.diff) +' kg de diferença)'}</div></div>
-    </div>
-    <div class="section-title">Consumo diário recomendado</div>
-    <div class="target-grid">
-      <div class="target"><div class="ti" style="background:rgba(59,130,246,.14);color:#3B82F6">${svgi('droplet')}</div><div class="tv">${r.water.toFixed(1)}<small> L</small></div><div class="tl">Água</div></div>
-      <div class="target"><div class="ti" style="background:rgba(59,130,246,.14);color:#2563EB">${svgi('dumbbell')}</div><div class="tv">${r.protein}<small> g</small></div><div class="tl">Proteína</div></div>
-      <div class="target"><div class="ti" style="background:rgba(245,158,11,.16);color:#D97706">${svgi('wheat')}</div><div class="tv">${r.carbs}<small> g</small></div><div class="tl">Carboidratos</div></div>
-      <div class="target"><div class="ti" style="background:rgba(34,197,94,.16);color:#16A34A">${svgi('leaf')}</div><div class="tv">${r.fiber}<small> g</small></div><div class="tl">Fibras</div></div>
     </div>
     <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px">
       <div class="tip-ic">${svgi('flame')}</div>
@@ -1515,6 +1584,9 @@ function updateMetaResult(){
     ${noProfile?`<div class="meta-rec warn" style="margin-top:12px"><div class="ri">${svgi('alert')}</div><div><div class="mt">Para maior precisão</div><div class="md">Adicione <b>idade</b> e <b>sexo</b> em Perfil › Dados pessoais.</div></div></div>`:''}
     <div style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5">Estimativas educativas (fórmula Mifflin-St Jeor). Não substituem orientação de nutricionista.</div>
   `;
+  $('#consumoWrap').style.display='block';
+  $('#foodAddBtn').innerHTML=svgi('plus');
+  renderConsumo();
 }
 
 /* -------- recomendação do produto para a meta (tela de resultado) -------- */
@@ -1557,6 +1629,160 @@ function metaRecommendation(d){
     msg = `Consuma no máximo <b>~${g} g por dia</b>${portions>=0.5?` (≈ ${portions.toFixed(1)}× a porção de ${serv.grams} g)`:''}.`;
   }
   return `<div class="meta-rec ${tone}"><div class="ri">${svgi(ic)}</div><div><div class="mt">Para a sua meta de ${goalTxt}</div><div class="md">${msg}</div></div></div>`;
+}
+
+/* ============================================================
+   DAILY TRACKER (diário alimentar + donuts + histórico)
+   ============================================================ */
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function saveIntake(){localStorage.setItem(LS.intake,JSON.stringify(state.intake));}
+function saveWeights(){localStorage.setItem(LS.weights,JSON.stringify(state.weights));}
+function metaTargets(){const r=computeMeta();return {calories:r.target,protein:r.protein,carbs:r.carbs,fiber:r.fiber,water:Math.round(r.water*1000)};}
+function getToday(){
+  const k=todayKey();
+  if(!state.intake[k])state.intake[k]={items:[],target:metaTargets()};
+  else if(!state.intake[k].target)state.intake[k].target=metaTargets();
+  return state.intake[k];
+}
+function dayTotals(day){
+  const t={calories:0,protein:0,carbs:0,fiber:0,water:0};
+  (day.items||[]).forEach(i=>{t.calories+=+i.calories||0;t.protein+=+i.protein||0;t.carbs+=+i.carbs||0;t.fiber+=+i.fiber||0;t.water+=+i.water||0;});
+  return t;
+}
+function donutSVG(pct,color,size){
+  size=size||104;const sw=size*0.12;const r=(size-sw)/2;const c=2*Math.PI*r;
+  const p=Math.max(0,Math.min(100,pct));const off=c*(1-p/100);const cx=size/2;
+  return `<svg viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="var(--line-2)" stroke-width="${sw}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${cx} ${cx})" style="transition:stroke-dashoffset .8s var(--ease)"/></svg>`;
+}
+const MACRO_DEFS=[
+  {key:'water',label:'Água',icon:'droplet',color:'#3B82F6',unit:'L',div:1000,dec:1},
+  {key:'protein',label:'Proteína',icon:'dumbbell',color:'#2563EB',unit:'g',div:1,dec:0},
+  {key:'carbs',label:'Carboidratos',icon:'wheat',color:'#D97706',unit:'g',div:1,dec:0},
+  {key:'fiber',label:'Fibras',icon:'leaf',color:'#16A34A',unit:'g',div:1,dec:0}
+];
+function renderConsumo(){
+  const day=getToday();const tot=dayTotals(day);const tg=day.target;
+  const donuts=MACRO_DEFS.map(m=>{
+    const cons=tot[m.key],target=tg[m.key]||1;const pct=Math.round(cons/target*100);
+    return `<div class="donut"><div class="ring">${donutSVG(pct,m.color)}<div class="center">${svgi(m.icon)}<b>${pct>999?'999':pct}%</b></div></div>
+      <div class="name">${m.label}</div><div class="amt">${(cons/m.div).toFixed(m.dec)} / ${(target/m.div).toFixed(m.dec)} ${m.unit}</div></div>`;
+  }).join('');
+  const items=(day.items||[]).map((i,idx)=>`<div class="food-item"><div class="fi">${svgi('flame')}</div>
+    <div class="fmeta"><div class="ft">${esc(i.text)}</div><div class="fs">${Math.round(i.calories)} kcal · ${Math.round(i.protein)}g prot · ${Math.round(i.carbs)}g carb${i.water?' · '+Math.round(i.water)+'ml':''}</div></div>
+    <button class="fx" onclick="removeFoodItem(${idx})">${svgi('trash')}</button></div>`).join('');
+  $('#foodDynamic').innerHTML=coachingCard(tot,tg)+`<div class="donut-grid">${donuts}</div>`+(items?`<div style="margin-top:14px">${items}</div>`:'');
+  renderDaysHistory();
+}
+function coachingCard(tot,tg){
+  const overall=Math.round((tot.calories/(tg.calories||1))*100);
+  const rem=[];
+  MACRO_DEFS.forEach(m=>{const d=(tg[m.key]||0)-(tot[m.key]||0);if(d>3)rem.push(`${(d/m.div).toFixed(m.dec)} ${m.unit} de ${m.label.toLowerCase()}`);});
+  if(rem.length===0)
+    return `<div class="coach done"><div class="ci">${svgi('check')}</div><div><div class="ct">Meta batida! 🎉</div><div class="cd">Você atingiu ${overall}% da sua meta calórica de hoje. Mandou bem!</div></div></div>`;
+  const cls=overall>=70?'go':'mid';
+  const head=overall<25?'Vamos começar 💪':overall<70?'Bom progresso!':'Quase lá! 🔥';
+  return `<div class="coach ${cls}"><div class="ci">${svgi('flame')}</div><div><div class="ct">${head}</div><div class="cd">Ainda faltam: <b>${rem.join('</b>, <b>')}</b> para a meta de hoje.</div></div></div>`;
+}
+function renderDaysHistory(){
+  const keys=Object.keys(state.intake).sort().reverse().slice(0,10);
+  const wd=['dom','seg','ter','qua','qui','sex','sáb'];
+  $('#daysHistory').innerHTML=keys.map(k=>{
+    const day=state.intake[k];const tot=dayTotals(day);const tg=day.target||metaTargets();
+    const pct=Math.round((tot.calories/(tg.calories||1))*100);
+    const hit=MACRO_DEFS.every(m=>(tot[m.key]||0)>=(tg[m.key]||0)*0.98);
+    const [Y,M,D]=k.split('-');const dt=new Date(+Y,+M-1,+D);const isToday=k===todayKey();
+    const col=hit?'#22C55E':pct>=60?'#F59E0B':'#EF4444';
+    return `<div class="day-chip ${hit?'hit':''}"><div class="ring">${donutSVG(pct,col,50)}<div class="center"><b>${pct>999?'999':pct}</b></div></div><div class="dl">${isToday?'hoje':wd[dt.getDay()]+' '+D}</div></div>`;
+  }).join('')||'<div style="color:var(--muted);font-size:13px;padding:6px 2px">Seu histórico diário aparecerá aqui.</div>';
+}
+function removeFoodItem(idx){const day=getToday();day.items.splice(idx,1);saveIntake();renderConsumo();}
+
+/* ---- food estimation ---- */
+const FOODS=[
+  {re:/(agua|água)/,water:200,label:'água'},
+  {re:/(p[ãa]es|p[ãa]o|frances|franc[êe]s)/,protein:5,carbs:29,fiber:1,calories:150,label:'pão'},
+  {re:/\bovos?\b/,protein:6,calories:72,label:'ovo'},
+  {re:/\barroz\b/,protein:3,carbs:28,fiber:1,calories:130,label:'arroz'},
+  {re:/\bfeij[ãa]o\b/,protein:5,carbs:14,fiber:5,calories:95,label:'feijão'},
+  {re:/\b(frango|peito)\b/,protein:26,calories:165,label:'frango'},
+  {re:/\b(carne|bife|patinho)\b/,protein:26,calories:210,label:'carne'},
+  {re:/\bleite\b/,protein:6,carbs:9,calories:120,water:180,label:'leite'},
+  {re:/\bbanana\b/,protein:1,carbs:23,fiber:3,calories:90,label:'banana'},
+  {re:/\b(maç[ãa]|maca)\b/,carbs:20,fiber:4,calories:80,label:'maçã'},
+  {re:/\b(whey|shake)\b/,protein:24,carbs:5,calories:130,water:150,label:'whey'},
+  {re:/\baveia\b/,protein:5,carbs:27,fiber:5,calories:150,label:'aveia'},
+  {re:/\bbatata\b/,protein:2,carbs:26,fiber:2,calories:120,label:'batata'},
+  {re:/\b(caf[ée])\b/,water:100,calories:5,label:'café'},
+  {re:/\bsuco\b/,carbs:22,calories:100,water:200,label:'suco'},
+  {re:/\bsalada\b/,protein:1,carbs:5,fiber:3,calories:40,label:'salada'},
+  {re:/\biogurte\b/,protein:6,carbs:12,calories:110,water:120,label:'iogurte'},
+  {re:/\bqueijo\b/,protein:7,calories:100,label:'queijo'}
+];
+function estimateFoodDemo(text){
+  const t=text.toLowerCase();let tot={calories:0,protein:0,carbs:0,fiber:0,water:0};const parts=[];
+  FOODS.forEach(f=>{const m=f.re.exec(t);if(!m)return;
+    const before=t.slice(Math.max(0,m.index-12),m.index);const nm=before.match(/(\d+)\D*$/);
+    const q=nm?Math.min(30,parseInt(nm[1])||1):1;
+    ['calories','protein','carbs','fiber','water'].forEach(k=>tot[k]+=(f[k]||0)*q);
+    parts.push(q+' '+f.label);
+  });
+  if(!parts.length){tot={calories:250,protein:10,carbs:32,fiber:3,water:0};return {summary:text,...tot};}
+  return {summary:parts.join(', '),...tot};
+}
+async function estimateFoodGemini(text,key){
+  const prompt=`Estime os totais nutricionais do que a pessoa consumiu, considerando porções brasileiras típicas. Consumo: "${text}". Responda APENAS com JSON válido, sem markdown: {"summary":"resumo curto do que foi consumido","calories":número_kcal,"protein":número_g,"carbs":número_g,"fiber":número_g,"water":número_ml}. "water" inclui água e bebidas aquosas. Use apenas números, sem unidades.`;
+  const model=localStorage.getItem(LS.model)||'gemini-2.5-flash';
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+  const body={contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.3,responseMimeType:'application/json',maxOutputTokens:512}};
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){let msg='Erro '+r.status;try{const j=await r.json();msg=(j.error&&j.error.message)||msg;}catch(e){}
+    if(r.status===429)msg='Limite de uso da IA atingido. Tente em instantes ou use o Modo demonstração.';
+    throw new Error(msg);}
+  const j=await r.json();const txt=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0].text;
+  let p;try{p=JSON.parse(txt);}catch(e){const mm=txt.match(/\{[\s\S]*\}/);if(mm)p=JSON.parse(mm[0]);else throw new Error('Resposta inesperada da IA.');}
+  return p;
+}
+async function addFood(){
+  const inp=$('#foodInput');const text=(inp.value||'').trim();if(!text)return;
+  if(!metaHasData()){toast('Preencha altura, peso e meta primeiro');return;}
+  const demo=localStorage.getItem(LS.demo)==='1';const key=localStorage.getItem(LS.key);
+  if(!demo && !key){openSettings();toast('Configure a chave Gemini ou ative o Modo demonstração');return;}
+  const btn=$('#foodAddBtn');btn.classList.add('busy');btn.innerHTML=svgi('spinner','spin');
+  try{
+    const macro=demo?estimateFoodDemo(text):await estimateFoodGemini(text,key);
+    const day=getToday();
+    day.items.push({text:macro.summary||text,calories:+macro.calories||0,protein:+macro.protein||0,carbs:+macro.carbs||0,fiber:+macro.fiber||0,water:+macro.water||0});
+    day.target=metaTargets();saveIntake();inp.value='';renderConsumo();
+    const tot=dayTotals(day);const done=MACRO_DEFS.every(m=>(tot[m.key]||0)>=(day.target[m.key]||0)*0.98);
+    toast(done?'🎉 Meta diária batida!':'Registrado ✓');
+  }catch(e){toast(e.message||'Não consegui estimar');}
+  finally{btn.classList.remove('busy');btn.innerHTML=svgi('plus');}
+}
+
+/* ---- weight log ---- */
+function daysSince(dateStr){const [Y,M,D]=dateStr.split('-');const then=new Date(+Y,+M-1,+D);return Math.floor((Date.now()-then.getTime())/86400000);}
+function registerWeight(){
+  const w=+state.meta.peso;if(!w){toast('Informe seu peso atual no campo acima');return;}
+  const k=todayKey();const last=state.weights[state.weights.length-1];
+  if(last&&last.date===k)last.w=w;else state.weights.push({date:k,w});
+  saveWeights();updateMetaResult();toast('Pesagem registrada ✓');
+}
+function weightCard(){
+  const m=state.meta;const cur=+m.peso;const ideal=+m.pesoIdeal;
+  const start=+m.startPeso || (state.weights.length?+state.weights[0].w:cur);
+  let pct=start!==ideal?Math.round(((start-cur)/(start-ideal))*100):100;
+  pct=Math.max(0,Math.min(100,pct||0));
+  const last=state.weights[state.weights.length-1];const dsl=last?daysSince(last.date):null;
+  const due=dsl===null||dsl>=7;
+  const note=last?(due?`Última pesagem há ${dsl} dia(s) — hora de se pesar!`:`Última pesagem há ${dsl} dia(s). Pese-se a cada 7 dias.`):'Registre seu peso hoje e repita a cada 7 dias.';
+  return `<div class="weigh-card">
+    <div class="weigh-top"><div class="wi">${svgi('scale')}</div><div><div class="wv">${cur||'--'} kg</div><div class="wl">Peso atual</div></div>
+      <div style="margin-left:auto;text-align:right"><div class="wv" style="font-size:16px;color:var(--green-600)">${ideal||'--'} kg</div><div class="wl">Meta</div></div></div>
+    <div class="weigh-prog"><i style="width:${pct}%"></i></div>
+    <div class="weigh-scale"><span>${start||'--'} kg</span><span>${pct}% do caminho</span><span>${ideal||'--'} kg</span></div>
+    <div class="weigh-note ${due?'due':''}">${svgi(due?'alert':'check')}<span>${note}</span></div>
+    <button class="btn secondary" style="margin-top:12px" onclick="registerWeight()">${svgi('scale')} Registrar pesagem de hoje</button>
+  </div>`;
 }
 
 applyTheme(localStorage.getItem(LS.theme)||'light');
