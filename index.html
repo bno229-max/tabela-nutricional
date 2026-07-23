@@ -395,6 +395,70 @@ a{color:inherit}
 .weekbars .wb{flex:1;background:var(--green-soft);border-radius:8px 8px 4px 4px;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
 .weekbars .wb > i{display:block;background:linear-gradient(180deg,var(--green),var(--green-600));border-radius:8px 8px 4px 4px;transition:height .8s var(--ease)}
 .weekbars .wb span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted);font-weight:600}
+
+/* ---------- Pro icons + animations ---------- */
+.svgi{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block}
+.stat .k{gap:7px}
+.stat .k .svgi{width:16px;height:16px;stroke-width:2.2;color:var(--green-600)}
+.nutri-card{animation:cardIn .5s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nutri-ic .svgi{animation:floaty 3.6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.tip-ic{width:46px;height:46px;border-radius:14px;background:var(--green-soft);color:var(--green-700);display:grid;place-items:center;flex:0 0 46px}
+.tip-ic .svgi{width:24px;height:24px;animation:floaty 4s ease-in-out infinite}
+.chip .svgi{width:15px;height:15px;stroke-width:2.4}
+
+/* avatar photo */
+.avatar.hasimg,.profile-head .big.hasimg{background-size:cover;background-position:center;color:transparent}
+
+/* ---------- Meta screen ---------- */
+.meta-form{display:grid;gap:12px;margin-top:6px}
+.meta-field{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:var(--shadow-sm)}
+.meta-field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.meta-field input{width:100%;border:none;background:none;outline:none;font-size:17px;font-weight:700}
+.meta-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.goal-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:6px}
+.goal-seg button{padding:13px 8px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:7px}
+.goal-seg button.on{background:var(--green);color:#fff;box-shadow:var(--shadow-green)}
+.goal-seg button .svgi{width:18px;height:18px}
+.target-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.target{background:var(--surface);border-radius:var(--r);padding:15px;box-shadow:var(--shadow-sm);border:1px solid var(--line-2);animation:cardIn .5s var(--ease) both}
+.target .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.target .ti .svgi{width:22px;height:22px;animation:floaty 3.6s ease-in-out infinite}
+.target .tv{font-size:23px;font-weight:800;font-family:var(--font-display);line-height:1}
+.target .tv small{font-size:12px;color:var(--muted);font-weight:600}
+.target .tl{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.eta-card{background:radial-gradient(120% 120% at 100% 0%,#34D57F,var(--green-700));color:#fff;border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-green);margin-top:12px;display:flex;align-items:center;gap:16px}
+.eta-card .big{font-size:30px;font-weight:800;font-family:var(--font-display);line-height:1}
+.eta-card .lbl{font-size:12.5px;opacity:.92;margin-top:2px}
+.eta-ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:0 0 52px}
+.eta-ic .svgi{width:28px;height:28px}
+
+/* meta recommendation card (result) */
+.meta-rec{border-radius:var(--r);padding:15px;margin-top:8px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--shadow-sm)}
+.meta-rec .ri{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 42px}
+.meta-rec.ok{background:var(--green-soft)} .meta-rec.ok .ri{background:var(--green);color:#fff}
+.meta-rec.warn{background:rgba(245,158,11,.14)} .meta-rec.warn .ri{background:var(--amber);color:#fff}
+.meta-rec.bad{background:rgba(239,68,68,.1)} .meta-rec.bad .ri{background:var(--red);color:#fff}
+.meta-rec .mt{font-weight:800;font-size:14.5px}
+.meta-rec .md{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.5}
+
+/* scan choice sheet */
+.choice{display:grid;gap:12px}
+.choice button{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);text-align:left}
+.choice button:active{transform:scale(.98)}
+.choice button .ci{width:46px;height:46px;border-radius:13px;background:var(--green-soft);color:var(--green-700);display:grid;place-items:center;flex:0 0 46px}
+.choice button .ci .svgi{width:24px;height:24px}
+.choice button .ct{font-weight:700;font-size:15px}
+.choice button .cs{font-size:12px;color:var(--muted);font-weight:500;margin-top:1px}
+
+/* animated achievements */
+.ach:not(.locked) .em{display:inline-block;animation:achFloat 3.2s ease-in-out infinite}
+@keyframes achFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-5deg)}}
+.avatar-edit{position:relative;width:96px;height:96px;margin:0 auto}
+.avatar-edit .big{width:96px;height:96px;font-size:34px}
+.avatar-edit .cam{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-green);border:3px solid var(--surface)}
+.avatar-edit .cam .svgi{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -420,10 +484,10 @@ a{color:inherit}
 
     <div class="section-title">Sua semana</div>
     <div class="stat-grid">
-      <div class="stat"><div class="k">📊 Análises</div><div class="v" id="stTotal">0</div></div>
-      <div class="stat"><div class="k">⭐ Nota média</div><div class="v" id="stAvg">–</div></div>
-      <div class="stat"><div class="k">✅ Saudáveis</div><div class="v" id="stHealthy">0</div></div>
-      <div class="stat"><div class="k">⚠️ Evitar</div><div class="v" id="stAvoid">0</div></div>
+      <div class="stat"><div class="k" id="kTotal">Análises</div><div class="v" id="stTotal">0</div></div>
+      <div class="stat"><div class="k" id="kAvg">Nota média</div><div class="v" id="stAvg">–</div></div>
+      <div class="stat"><div class="k" id="kHealthy">Saudáveis</div><div class="v" id="stHealthy">0</div></div>
+      <div class="stat"><div class="k" id="kAvoid">Evitar</div><div class="v" id="stAvoid">0</div></div>
     </div>
 
     <div class="section-head">
@@ -434,7 +498,7 @@ a{color:inherit}
 
     <div class="section-title">Dica do dia</div>
     <div class="tip-card">
-      <div class="em" id="tipEmoji">🥦</div>
+      <div class="tip-ic" id="tipIcon"></div>
       <div>
         <div class="tt" id="tipTitle">Leia sempre a lista de ingredientes</div>
         <div class="td" id="tipText">Quanto menor a lista e mais reconhecíveis os nomes, menos processado tende a ser o alimento.</div>
@@ -442,23 +506,24 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- ==================== UPLOAD ==================== -->
-  <section class="screen" id="screen-upload">
-    <div class="topbar"><div><div class="hello">Enviar imagem</div><div class="name">Upload</div></div></div>
-    <div class="dropzone" id="dropzone" onclick="pickFile()">
-      <div class="em">🖼️</div>
-      <div class="t">Toque para enviar ou arraste aqui</div>
-      <div class="d">Foto do rótulo, tabela nutricional ou lista de ingredientes</div>
-      <div class="pill-row">
-        <span class="pill">JPG</span><span class="pill">PNG</span><span class="pill">HEIC</span><span class="pill">PDF</span>
+  <!-- ==================== META ==================== -->
+  <section class="screen" id="screen-meta">
+    <div class="topbar"><div><div class="hello">Seu objetivo</div><div class="name">Meta</div></div></div>
+
+    <div class="goal-seg" id="goalSeg">
+      <button data-g="emagrecimento" onclick="setGoal('emagrecimento')"></button>
+      <button data-g="ganho" onclick="setGoal('ganho')"></button>
+    </div>
+
+    <div class="meta-form">
+      <div class="meta-2">
+        <div class="meta-field"><label>Altura (cm)</label><input id="mAltura" type="number" inputmode="numeric" placeholder="175" oninput="onMetaInput()"/></div>
+        <div class="meta-field"><label>Peso atual (kg)</label><input id="mPeso" type="number" inputmode="decimal" placeholder="80" oninput="onMetaInput()"/></div>
       </div>
+      <div class="meta-field"><label>Peso ideal — meta (kg)</label><input id="mPesoIdeal" type="number" inputmode="decimal" placeholder="72" oninput="onMetaInput()"/></div>
     </div>
-    <div style="margin-top:16px;display:grid;gap:10px">
-      <button class="btn" onclick="pickFile()">📁 Escolher da galeria</button>
-      <button class="btn secondary" onclick="openScanner()">📷 Abrir câmera</button>
-    </div>
-    <div class="section-head"><h3>Uploads recentes</h3></div>
-    <div id="uploadRecent"></div>
+
+    <div id="metaResult"></div>
   </section>
 
   <!-- ==================== RESULT ==================== -->
@@ -508,6 +573,16 @@ a{color:inherit}
     <div class="section-title">Conquistas</div>
     <div class="ach-grid" id="achGrid"></div>
 
+    <div class="section-title">Testes</div>
+    <div class="list">
+      <div class="list-item">
+        <div class="li-ic">🧪</div>
+        <div><div class="li-t">Modo demonstração</div><div class="li-s">Escaneie e gere dados fictícios (sem chave/cota)</div></div>
+        <div class="li-r"><div class="switch" id="demoSwitch" onclick="toggleDemo()"></div></div>
+      </div>
+    </div>
+    <button class="btn secondary" style="margin-top:12px" onclick="fillExamples()">✨ Gerar 5 análises de exemplo</button>
+
     <div class="section-title">Preferências</div>
     <div class="list">
       <div class="list-item">
@@ -521,8 +596,8 @@ a{color:inherit}
         <div class="li-r">›</div>
       </div>
       <div class="list-item" onclick="openProfileEdit()">
-        <div class="li-ic">🎯</div>
-        <div><div class="li-t">Dados & Metas</div><div class="li-s">Nome, objetivo nutricional</div></div>
+        <div class="li-ic">👤</div>
+        <div><div class="li-t">Dados pessoais</div><div class="li-s">Foto, telefone, e-mail, idade, sexo</div></div>
         <div class="li-r">›</div>
       </div>
     </div>
@@ -539,7 +614,7 @@ a{color:inherit}
       <div class="list-item" onclick="clearAll()"><div class="li-ic">🗑️</div><div><div class="li-t">Limpar histórico</div></div><div class="li-r">›</div></div>
       <div class="list-item" onclick="toast('Você saiu (demo)')"><div class="li-ic" style="color:var(--red)">↩︎</div><div><div class="li-t" style="color:var(--red)">Sair</div></div><div class="li-r"></div></div>
     </div>
-    <div style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:24px">NutriScan · MVP · feito com IA 🌱</div>
+    <div style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:24px">NutriScan · Criado por Ncodexx</div>
   </section>
 
   <!-- ==================== BOTTOM NAV ==================== -->
@@ -548,11 +623,11 @@ a{color:inherit}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
       <span>Início</span>
     </button>
-    <button class="nav-btn" id="nav-upload" onclick="go('upload')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg>
-      <span>Upload</span>
+    <button class="nav-btn" id="nav-meta" onclick="go('meta')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <span>Meta</span>
     </button>
-    <button class="nav-btn center" onclick="openScanner()">
+    <button class="nav-btn center" onclick="openScanChoice()">
       <span class="fab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
       </span>
@@ -601,6 +676,7 @@ a{color:inherit}
 
   <div class="toast" id="toast"></div>
   <input type="file" id="fileInput" accept="image/*,application/pdf" style="display:none" />
+  <input type="file" id="photoInput" accept="image/*" style="display:none" />
 </div>
 
 <script>
@@ -609,7 +685,7 @@ a{color:inherit}
    ============================================================ */
 const LS = {
   hist:'ns_history', key:'ns_gemini_key', model:'ns_gemini_model',
-  theme:'ns_theme', profile:'ns_profile'
+  theme:'ns_theme', profile:'ns_profile', demo:'ns_demo', meta:'ns_meta'
 };
 let state = {
   history: JSON.parse(localStorage.getItem(LS.hist) || '[]'),
@@ -617,7 +693,8 @@ let state = {
   current: null,
   stream: null,
   track: null,
-  profile: JSON.parse(localStorage.getItem(LS.profile) || '{"name":"","email":"","goal":"balance"}'),
+  profile: JSON.parse(localStorage.getItem(LS.profile) || '{"name":"","email":"","phone":"","age":"","sex":"","photo":""}'),
+  meta: JSON.parse(localStorage.getItem(LS.meta) || '{"altura":"","peso":"","pesoIdeal":"","goal":"emagrecimento"}'),
 };
 
 /* -------- helpers -------- */
@@ -630,6 +707,34 @@ function scoreLabel(s){ if(s>=75)return 'Boa escolha'; if(s>=55)return 'Consumo 
 function heroGrad(s){const c=scoreColor(s);const map={'#22C55E':'#15803D','#F59E0B':'#B45309','#F97316':'#C2410C','#EF4444':'#B91C1C'};return `radial-gradient(120% 120% at 100% 0%, ${c} 0%, ${map[c]} 100%)`;}
 function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
 function save(){localStorage.setItem(LS.hist,JSON.stringify(state.history));}
+function saveMeta(){localStorage.setItem(LS.meta,JSON.stringify(state.meta));}
+function saveProfileLS(){localStorage.setItem(LS.profile,JSON.stringify(state.profile));}
+
+/* ---------- Pro SVG icon set ---------- */
+const ICONS={
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  dumbbell:'<path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M6.5 12h11"/>',
+  wheat:'<path d="M12 20V9"/><path d="M12 9c0-3 1.8-5 5-5 0 3-1.8 5-5 5z"/><path d="M12 12c0-3-1.8-5-5-5 0 3 1.8 5 5 5z"/><path d="M7 20h10"/>',
+  cube:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',
+  droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  dropletLine:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/><path d="M9 15h6"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',
+  salt:'<path d="M8.5 21h7l-.7-9h-5.6z"/><path d="M9.5 12V7a2.5 2.5 0 0 1 5 0v5"/><path d="M10.5 4.5h3"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  star:'<path d="M12 2 15.09 8.26 22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"/>',
+  check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  xcircle:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  down:'<path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 17h6v-6"/>',
+  up:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/>',
+  scale:'<path d="M12 3v3"/><circle cx="12" cy="7" r="1.4"/><path d="M5 8h14l2 8a5 5 0 0 1-18 0z"/><path d="M8 16h8"/>'
+};
+function svgi(name,cls){return `<svg class="svgi${cls?' '+cls:''}" viewBox="0 0 24 24">${ICONS[name]||''}</svg>`;}
 
 /* -------- navigation -------- */
 function go(screen){
@@ -640,7 +745,7 @@ function go(screen){
   window.scrollTo(0,0);
   if(screen==='home')renderHome();
   if(screen==='history')renderHistory();
-  if(screen==='upload')renderUploads();
+  if(screen==='meta')renderMeta();
   if(screen==='profile')renderProfile();
 }
 
@@ -652,37 +757,65 @@ function toggleTheme(){const t=document.documentElement.getAttribute('data-theme
 function initials(name){name=(name||'N').trim();return (name[0]||'N').toUpperCase();}
 function renderProfile(){
   const p=state.profile;
-  $('#profAvatar').textContent=initials(p.name);
-  $('#homeAvatar').textContent=initials(p.name);
+  applyAvatar($('#profAvatar'),true);
+  applyAvatar($('#homeAvatar'));
   $('#profName').textContent=p.name||'Visitante';
   $('#profEmail').textContent=p.email||'Configure sua conta';
   $('#keyStatus').textContent=localStorage.getItem(LS.key)?'Configurada ✓':'Não configurada';
+  $('#demoSwitch').classList.toggle('on',localStorage.getItem(LS.demo)==='1');
   renderAchievements();
+}
+function toggleDemo(){
+  const on=localStorage.getItem(LS.demo)==='1';
+  localStorage.setItem(LS.demo,on?'0':'1');
+  $('#demoSwitch').classList.toggle('on',!on);
+  toast(on?'Modo demonstração desligado':'🧪 Modo demonstração ligado — escaneie para ver dados fictícios');
+}
+function fillExamples(){
+  for(let i=0;i<5;i++){
+    state.history.unshift({id:'a'+Date.now()+'_'+i+Math.floor(Math.random()*999),ts:Date.now()-i*3600000,thumb:'',fav:i===0,data:generateMockAnalysis()});
+  }
+  save();bumpAchievements();renderProfile();
+  toast('✨ 5 análises de exemplo geradas');
+  go('history');
 }
 function openProfileEdit(){
   const p=state.profile;
   showModal(`
     <div class="grab"></div>
-    <h3>Dados & Metas</h3>
-    <p class="sub">Personalize as recomendações da IA.</p>
+    <h3>Dados pessoais</h3>
+    <p class="sub">Sua foto aparece na tela inicial.</p>
+    <div class="avatar-edit" onclick="pickPhoto()">
+      <div class="big" id="pfBigAvatar">${esc(initials(p.name))}</div>
+      <div class="cam">${svgi('camera')}</div>
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--muted);margin:8px 0 16px">Toque para trocar a foto</div>
     <div class="field"><label>Nome</label><input id="pfName" value="${esc(p.name)}" placeholder="Seu nome"/></div>
-    <div class="field"><label>E-mail</label><input id="pfEmail" value="${esc(p.email)}" placeholder="voce@email.com"/></div>
-    <div class="field"><label>Objetivo</label>
-      <select id="pfGoal">
-        <option value="balance">Alimentação equilibrada</option>
-        <option value="loss">Emagrecimento</option>
-        <option value="muscle">Ganho de massa</option>
-        <option value="diabetic">Controle de açúcar (diabetes)</option>
-        <option value="hypertension">Controle de sódio (pressão)</option>
-      </select>
+    <div class="field"><label>Telefone</label><input id="pfPhone" type="tel" value="${esc(p.phone)}" placeholder="(11) 90000-0000"/></div>
+    <div class="field"><label>E-mail</label><input id="pfEmail" type="email" value="${esc(p.email)}" placeholder="voce@email.com"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>Idade</label><input id="pfAge" type="number" inputmode="numeric" value="${esc(p.age)}" placeholder="30"/></div>
+      <div class="field"><label>Sexo</label>
+        <select id="pfSex">
+          <option value="">—</option>
+          <option value="masculino">Masculino</option>
+          <option value="feminino">Feminino</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
     </div>
     <button class="btn" onclick="saveProfile()">Salvar</button>`);
-  $('#pfGoal').value=p.goal||'balance';
+  applyAvatar($('#pfBigAvatar'),true);
+  $('#pfSex').value=p.sex||'';
 }
 function saveProfile(){
-  state.profile={name:$('#pfName').value.trim(),email:$('#pfEmail').value.trim(),goal:$('#pfGoal').value};
-  localStorage.setItem(LS.profile,JSON.stringify(state.profile));
-  closeModal();renderProfile();toast('Perfil salvo ✓');
+  state.profile.name=$('#pfName').value.trim();
+  state.profile.phone=$('#pfPhone').value.trim();
+  state.profile.email=$('#pfEmail').value.trim();
+  state.profile.age=$('#pfAge').value.trim();
+  state.profile.sex=$('#pfSex').value;
+  saveProfileLS();
+  closeModal();renderProfile();renderHome();toast('Perfil salvo ✓');
 }
 
 /* -------- settings (Gemini key) -------- */
@@ -764,15 +897,34 @@ $('#fileInput').addEventListener('change',e=>{
   reader.onload=()=>analyze(reader.result, f.type||'image/jpeg', f.name);
   reader.readAsDataURL(f);
 });
-// drag & drop on dropzone
-['dragover','dragleave','drop'].forEach(ev=>{
-  const dz=$('#dropzone');
-  dz.addEventListener(ev,e=>{e.preventDefault();
-    if(ev==='dragover')dz.classList.add('drag');
-    if(ev==='dragleave')dz.classList.remove('drag');
-    if(ev==='drop'){dz.classList.remove('drag');const f=e.dataTransfer.files[0];if(f){const r=new FileReader();r.onload=()=>analyze(r.result,f.type||'image/jpeg',f.name);r.readAsDataURL(f);}}
-  });
+// profile photo upload
+$('#photoInput').addEventListener('change',e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=256,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      let out='';try{out=c.toDataURL('image/jpeg',0.8);}catch(_){out=reader.result;}
+      state.profile.photo=out;saveProfileLS();
+      applyAvatar($('#pfBigAvatar'),true);
+      toast('Foto atualizada ✓');
+    };
+    img.onerror=()=>toast('Não consegui ler essa imagem');
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
 });
+function pickPhoto(){$('#photoInput').click();}
+function applyAvatar(node,big){
+  if(!node)return;
+  const p=state.profile;
+  if(p.photo){node.classList.add('hasimg');node.style.backgroundImage=`url(${p.photo})`;node.textContent='';}
+  else{node.classList.remove('hasimg');node.style.backgroundImage='';node.textContent=initials(p.name);}
+}
 
 /* ============================================================
    THUMBNAIL (compress for storage)
@@ -803,32 +955,25 @@ const STEPS=[
   ['Gerando explicações…','Traduzindo os números em linguagem simples']
 ];
 async function analyze(dataUrl,mime,filename){
+  const demo=localStorage.getItem(LS.demo)==='1';
   const key=localStorage.getItem(LS.key);
-  if(!key){ openSettings(); toast('Configure sua chave Gemini primeiro'); return; }
+  if(!demo && !key){ openSettings(); toast('Configure a chave Gemini ou ative o Modo demonstração'); return; }
 
-  const base64=dataUrl.split(',')[1];
+  const base64=(dataUrl||'').split(',')[1];
   const isPdf=mime==='application/pdf';
-  $('#analyzePrev').src=isPdf?'':dataUrl;
-  $('#analyzePrev').style.display=isPdf?'none':'block';
+  $('#analyzePrev').src=isPdf?'':(dataUrl||'');
+  $('#analyzePrev').style.display=(isPdf||!dataUrl)?'none':'block';
   $('#analyzing').classList.add('active');
-  let si=0;$('#analyzeStep').textContent=STEPS[0][0];$('#analyzeSub').textContent=STEPS[0][1];
-  const stepTimer=setInterval(()=>{si=Math.min(si+1,STEPS.length-1);$('#analyzeStep').textContent=STEPS[si][0];$('#analyzeSub').textContent=STEPS[si][1];},1600);
+  let si=0;$('#analyzeStep').textContent=STEPS[0][0];
+  $('#analyzeSub').textContent=demo?'Modo demonstração — gerando dados fictícios':STEPS[0][1];
+  const stepTimer=setInterval(()=>{si=Math.min(si+1,STEPS.length-1);$('#analyzeStep').textContent=STEPS[si][0];if(!demo)$('#analyzeSub').textContent=STEPS[si][1];},demo?600:1600);
 
   try{
-    const data=await callGemini(key,base64,mime);
+    let data;
+    if(demo){ await new Promise(r=>setTimeout(r,1300)); data=generateMockAnalysis(); }
+    else { data=await callGemini(key,base64,mime); }
     clearInterval(stepTimer);
-    const thumb=await makeThumb(dataUrl,mime);
-    const entry={
-      id:'a'+Date.now(),
-      ts:Date.now(),
-      thumb, fav:false,
-      data
-    };
-    state.history.unshift(entry);
-    save();
-    $('#analyzing').classList.remove('active');
-    showResult(entry);
-    bumpAchievements();
+    await commitResult(dataUrl,mime,data);
   }catch(err){
     clearInterval(stepTimer);
     $('#analyzing').classList.remove('active');
@@ -837,10 +982,111 @@ async function analyze(dataUrl,mime,filename){
       <button class="btn secondary" onclick="closeModal()">Fechar</button>`);
   }
 }
+async function commitResult(dataUrl,mime,data){
+  const thumb=await makeThumb(dataUrl,mime);
+  const entry={id:'a'+Date.now()+Math.floor(Math.random()*999),ts:Date.now(),thumb,fav:false,data};
+  state.history.unshift(entry); save();
+  $('#analyzing').classList.remove('active');
+  showResult(entry); bumpAchievements();
+}
+
+/* ---------- Mock generator (Modo demonstração) ---------- */
+function _rnd(min,max){return Math.round(min+Math.random()*(max-min));}
+function _pick(a){return a[Math.floor(Math.random()*a.length)];}
+function _lvl(v,med,hi){return v>=hi?'alto':v>=med?'médio':'baixo';}
+function generateMockAnalysis(){
+  const products=[
+    {name:'Biscoito Recheado Chocolate',brand:'DocinhoMax',category:'doces'},
+    {name:'Refrigerante Cola',brand:'FizzCo',category:'bebidas'},
+    {name:'Iogurte Natural Integral',brand:'Fazenda Viva',category:'laticinios'},
+    {name:'Batata Palha',brand:'Crocante',category:'snacks'},
+    {name:'Lasanha Congelada Bolonhesa',brand:'PratoPronto',category:'congelados'},
+    {name:'Barra de Cereal com Castanhas',brand:'NutriBar',category:'snacks'},
+    {name:'Suco de Laranja Integral',brand:'Pomar',category:'bebidas'},
+    {name:'Pão de Forma Integral',brand:'Grão Bom',category:'padaria'},
+    {name:'Chocolate ao Leite',brand:'CacauReal',category:'doces'},
+    {name:'Granola Tradicional',brand:'Vida Leve',category:'outros'}
+  ];
+  const p=_pick(products);
+  const ultra=Math.random()<0.55;
+  const sugar=_rnd(0,26), sodium=_rnd(30,900), sat=_rnd(0,9);
+  const trans=Math.random()<0.28?_pick([0.1,0.2,0.5]):0;
+  const fiber=_rnd(0,7), protein=_rnd(0,13), carbs=_rnd(6,42), fat=_rnd(1,20), cal=_rnd(45,330);
+  let score=90 - sugar*1.4 - sodium*0.02 - sat*2 - (trans>0?18:0) + fiber*2.6 + protein*1.2 - (ultra?12:0);
+  score=Math.max(8,Math.min(98,Math.round(score)));
+
+  const expl={
+    calories:_pick(['Fornece energia; moderado por porção.','Aporte calórico considerável — atenção à quantidade.','Baixa densidade calórica, bom sinal.']),
+    protein:protein>=8?'Boa quantidade de proteína — ajuda na saciedade e nos músculos.':'Pouca proteína; contribui pouco para saciedade.',
+    carbs:'Fonte de energia; observe se predominam carboidratos simples.',
+    sugars:sugar>=10?'Açúcar elevado — consumo frequente não é recomendado.':'Quantidade de açúcar aceitável.',
+    totalFat:'Gordura dentro do esperado para a categoria.',
+    saturatedFat:sat>=5?'Gordura saturada alta — modere.':'Gordura saturada em nível razoável.',
+    transFat:trans>0?'Contém gordura trans — evite.':'Sem gordura trans, ótimo.',
+    fiber:fiber>=3?'Boa quantidade de fibras — ajuda o intestino e a saciedade.':'Pouca fibra.',
+    sodium:sodium>=400?'Sódio elevado — cuidado com a pressão.':'Sódio em nível moderado.'
+  };
+
+  const nutrients={
+    calories:{value:cal,unit:'kcal',level:_lvl(cal,150,250),explanation:expl.calories},
+    protein:{value:protein,unit:'g',level:_lvl(protein,5,9),explanation:expl.protein},
+    carbs:{value:carbs,unit:'g',level:_lvl(carbs,15,28),explanation:expl.carbs},
+    sugars:{value:sugar,unit:'g',level:_lvl(sugar,6,12),explanation:expl.sugars,teaspoons:Math.max(0,Math.round(sugar/4)),dailyPercent:Math.round(sugar/50*100),risks:['diabetes','obesidade','cáries']},
+    totalFat:{value:fat,unit:'g',level:_lvl(fat,8,15),explanation:expl.totalFat},
+    saturatedFat:{value:sat,unit:'g',level:_lvl(sat,3,5),explanation:expl.saturatedFat,alert:sat>=5},
+    transFat:{value:trans,unit:'g',level:trans>0?'alto':'baixo',explanation:expl.transFat,alert:trans>0},
+    fiber:{value:fiber,unit:'g',level:_lvl(fiber,2,4),explanation:expl.fiber},
+    sodium:{value:sodium,unit:'mg',level:_lvl(sodium,200,400),explanation:expl.sodium,dailyPercent:Math.round(sodium/2000*100),risks:['hipertensão','retenção de líquido','doenças cardiovasculares']}
+  };
+
+  const ingredientPool=[
+    {name:'Farinha de trigo enriquecida',explanation:'Base de muitos produtos assados.',function:'Dá estrutura e volume.',risk:'Baixo',benefit:'Fonte de energia.',level:'baixo'},
+    {name:'Açúcar',explanation:'Adoçante mais comum.',function:'Sabor e conservação.',risk:'Excesso ligado a diabetes e cáries.',benefit:'—',level:'alto'},
+    {name:'Xarope de glicose',explanation:'Açúcar líquido derivado do milho.',function:'Adoça e dá textura.',risk:'É açúcar "escondido".',benefit:'—',level:'alto'},
+    {name:'Gordura vegetal',explanation:'Óleo processado.',function:'Textura e maciez.',risk:'Pode conter saturada/trans.',benefit:'—',level:'médio'},
+    {name:'Sal',explanation:'Cloreto de sódio.',function:'Realça o sabor.',risk:'Excesso eleva a pressão.',benefit:'—',level:'médio'},
+    {name:'Corante caramelo IV',explanation:'Dá cor amarronzada ao alimento.',function:'Aparência.',risk:'Comum em ultraprocessados.',benefit:'—',level:'médio'},
+    {name:'Aromatizante',explanation:'Realça ou imita sabores.',function:'Sabor.',risk:'Geralmente baixo.',benefit:'—',level:'baixo'},
+    {name:'Fibra de aveia',explanation:'Fibra natural.',function:'Textura e saciedade.',risk:'Baixo',benefit:'Ajuda o intestino.',level:'baixo'},
+    {name:'Leite integral',explanation:'Derivado do leite.',function:'Sabor e nutrientes.',risk:'Contém lactose.',benefit:'Cálcio e proteína.',level:'baixo'},
+    {name:'Conservante (INS 202)',explanation:'Evita mofo e prolonga a validade.',function:'Conservação.',risk:'Baixo em pequenas doses.',benefit:'—',level:'baixo'},
+    {name:'Castanha-de-caju',explanation:'Oleaginosa natural.',function:'Sabor e crocância.',risk:'Alérgeno.',benefit:'Gorduras boas.',level:'baixo'},
+    {name:'Lecitina de soja',explanation:'Emulsificante natural.',function:'Une água e gordura.',risk:'Baixo',benefit:'—',level:'baixo'}
+  ];
+  const nIng=_rnd(4,7);
+  const shuffled=ingredientPool.slice().sort(()=>Math.random()-0.5).slice(0,nIng);
+
+  const verdict=(good,bad)=>good?'sim':(bad?'não':'moderado');
+  const questions=[
+    {q:'Esse alimento é saudável?',verdict:verdict(score>=70,score<45),a:score>=70?'Sim, é uma opção equilibrada.':score<45?'Não é a melhor escolha para o dia a dia.':'Pode entrar na rotina com moderação.'},
+    {q:'Posso consumir todos os dias?',verdict:verdict(score>=75,score<50),a:score>=75?'Sim, cabe no consumo diário.':'Melhor deixar para ocasiões.'},
+    {q:'É indicado para emagrecer?',verdict:verdict(cal<160&&sugar<8,cal>250),a:cal<160?'Ajuda por ter menos calorias.':'O valor calórico pesa contra o emagrecimento.'},
+    {q:'Ajuda no ganho de massa?',verdict:verdict(protein>=8,protein<3),a:protein>=8?'Sim, tem boa proteína.':'A proteína é baixa para esse objetivo.'},
+    {q:'É adequado para diabéticos?',verdict:verdict(sugar<5,sugar>12),a:sugar<5?'O açúcar é baixo.':'O açúcar exige cautela.'},
+    {q:'É adequado para hipertensos?',verdict:verdict(sodium<200,sodium>500),a:sodium<200?'O sódio é baixo.':'O sódio é elevado — atenção.'},
+    {q:'É ultraprocessado?',verdict:ultra?'sim':'não',a:ultra?'Sim, tem vários aditivos.':'Não parece ultraprocessado.'},
+    {q:'Vale a pena comprar?',verdict:verdict(score>=60,score<40),a:score>=60?'Boa relação nutricional.':'Existem opções melhores.'}
+  ];
+
+  const comparisons=[
+    {label:'Açúcar vs média da categoria',direction:sugar>10?'more':'less',percent:_rnd(10,60),tone:sugar>10?'bad':'good'},
+    {label:'Proteína vs média',direction:protein>7?'more':'less',percent:_rnd(15,55),tone:protein>7?'good':'bad'},
+    {label:'Sódio do dia',direction:'more',percent:Math.round(sodium/2000*100),tone:'bad'}
+  ];
+  const alternatives=['Prefira a versão integral e sem recheio.','Uma fruta in natura entrega mais fibra e menos açúcar.','Busque opções com menos sódio na mesma prateleira.','Castanhas sem sal são um snack mais nutritivo.'];
+
+  return {
+    productName:p.name, brand:p.brand, category:p.category, isUltraProcessed:ultra,
+    foodScore:score, summary:`${protein>=8?'Boa fonte de proteína':cal>250?'Alto em calorias':'Produto do dia a dia'}, ${sugar>10?'com açúcar elevado':sodium>400?'com sódio elevado':'com perfil equilibrado'}.`,
+    servingSize:_pick(['30 g','40 g','200 ml','1 unidade']),
+    nutrients, ingredients:shuffled, questions, comparisons,
+    alternative:_pick(alternatives)
+  };
+}
 
 function buildPrompt(){
-  const goalMap={balance:'alimentação equilibrada',loss:'emagrecimento',muscle:'ganho de massa muscular',diabetic:'controle de açúcar (diabético)',hypertension:'controle de sódio (hipertenso)'};
-  const goal=goalMap[state.profile.goal]||'alimentação equilibrada';
+  const goalMap={emagrecimento:'emagrecimento',ganho:'ganho de massa muscular'};
+  const goal=goalMap[state.meta.goal]||'alimentação equilibrada';
   return `Você é um nutricionista que analisa rótulos de alimentos e explica em português do Brasil, de forma simples e acolhedora, para leigos. Analise a imagem (tabela nutricional e/ou lista de ingredientes de um alimento). O objetivo pessoal do usuário é: ${goal}.
 
 Responda APENAS com um JSON válido (sem markdown, sem comentários) neste formato exato:
@@ -929,15 +1175,15 @@ async function callGemini(key,base64,mime){
    RENDER RESULT
    ============================================================ */
 const NUTRI_META={
-  calories:{ic:'🔥',bg:'rgba(249,115,22,.14)',name:'Calorias'},
-  protein:{ic:'💪',bg:'rgba(59,130,246,.14)',name:'Proteínas'},
-  carbs:{ic:'🌾',bg:'rgba(245,158,11,.14)',name:'Carboidratos'},
-  sugars:{ic:'🍬',bg:'rgba(236,72,153,.14)',name:'Açúcares'},
-  totalFat:{ic:'🥑',bg:'rgba(132,204,22,.16)',name:'Gorduras totais'},
-  saturatedFat:{ic:'🧈',bg:'rgba(245,158,11,.16)',name:'Gordura saturada'},
-  transFat:{ic:'⛔',bg:'rgba(239,68,68,.14)',name:'Gordura trans'},
-  fiber:{ic:'🌱',bg:'rgba(34,197,94,.16)',name:'Fibras'},
-  sodium:{ic:'🧂',bg:'rgba(99,102,241,.14)',name:'Sódio'}
+  calories:{icon:'flame',color:'#F97316',bg:'rgba(249,115,22,.14)',name:'Calorias'},
+  protein:{icon:'dumbbell',color:'#3B82F6',bg:'rgba(59,130,246,.14)',name:'Proteínas'},
+  carbs:{icon:'wheat',color:'#D97706',bg:'rgba(245,158,11,.14)',name:'Carboidratos'},
+  sugars:{icon:'cube',color:'#EC4899',bg:'rgba(236,72,153,.14)',name:'Açúcares'},
+  totalFat:{icon:'droplet',color:'#65A30D',bg:'rgba(132,204,22,.16)',name:'Gorduras totais'},
+  saturatedFat:{icon:'dropletLine',color:'#D97706',bg:'rgba(245,158,11,.16)',name:'Gordura saturada'},
+  transFat:{icon:'alert',color:'#EF4444',bg:'rgba(239,68,68,.14)',name:'Gordura trans'},
+  fiber:{icon:'leaf',color:'#16A34A',bg:'rgba(34,197,94,.16)',name:'Fibras'},
+  sodium:{icon:'salt',color:'#6366F1',bg:'rgba(99,102,241,.14)',name:'Sódio'}
 };
 const NUTRI_ORDER=['calories','protein','carbs','sugars','totalFat','saturatedFat','transFat','fiber','sodium'];
 
@@ -988,7 +1234,7 @@ function nutriCard(key,n){
   const lvlClass = lvl==='baixo'?'lvl-baixo':lvl==='alto'?'lvl-alto':'lvl-médio';
   return `<div class="nutri-card">
     <div class="nutri-head">
-      <div class="nutri-ic" style="background:${m.bg}">${m.ic}</div>
+      <div class="nutri-ic" style="background:${m.bg};color:${m.color}">${svgi(m.icon)}</div>
       <div><div class="nt">${m.name}</div><div class="nv">${esc(val)} por porção</div></div>
       ${n.level?`<div class="level ${lvlClass}">${esc(n.level)}</div>`:''}
     </div>
@@ -1004,7 +1250,7 @@ function showResult(entry){
   const col=scoreColor(s);
   const nutr=d.nutrients||{};
   const tags=[];
-  if(d.isUltraProcessed)tags.push('<span class="chip bad">🏭 Ultraprocessado</span>');else tags.push('<span class="chip good">🌿 Pouco processado</span>');
+  if(d.isUltraProcessed)tags.push(`<span class="chip bad">${svgi('alert')} Ultraprocessado</span>`);else tags.push(`<span class="chip good">${svgi('leaf')} Pouco processado</span>`);
   // build quick health chips from questions
   (d.questions||[]).slice(0,3).forEach(q=>{
     const v=(q.verdict||'').toLowerCase();
@@ -1050,6 +1296,8 @@ function showResult(entry){
     <div class="summary-card card" style="margin-top:14px">${esc(d.summary||'')}</div>
     <div class="chips">${tags.join('')}</div>
 
+    ${metaRecommendation(d)}
+
     <div class="section-title">Nutrientes explicados</div>
     ${nutrHtml}
 
@@ -1061,10 +1309,10 @@ function showResult(entry){
 
     ${cmpHtml?`<div class="section-title">Comparações inteligentes</div><div class="card">${cmpHtml}</div>`:''}
 
-    ${d.alternative?`<div class="section-title">Alternativa mais saudável</div><div class="tip-card"><div class="em">💚</div><div><div class="td">${esc(d.alternative)}</div></div></div>`:''}
+    ${d.alternative?`<div class="section-title">Alternativa mais saudável</div><div class="tip-card"><div class="tip-ic">${svgi('leaf')}</div><div><div class="td">${esc(d.alternative)}</div></div></div>`:''}
 
     <div style="display:grid;gap:10px;margin-top:22px">
-      <button class="btn" onclick="openScanner()">📷 Escanear outro produto</button>
+      <button class="btn" onclick="openScanChoice()">${svgi('camera')} Escanear outro produto</button>
       <button class="btn ghost" onclick="go('history')">Ver no histórico</button>
     </div>
   `;
@@ -1085,7 +1333,11 @@ function renderHome(){
   const h=new Date().getHours();
   $('#greeting').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+' 👋';
   $('#homeName').textContent=state.profile.name||'NutriScan';
-  $('#homeAvatar').textContent=initials(state.profile.name);
+  applyAvatar($('#homeAvatar'));
+  $('#kTotal').innerHTML=svgi('chart')+'Análises';
+  $('#kAvg').innerHTML=svgi('star')+'Nota média';
+  $('#kHealthy').innerHTML=svgi('check')+'Saudáveis';
+  $('#kAvoid').innerHTML=svgi('xcircle')+'Evitar';
   const H=state.history;
   $('#stTotal').textContent=H.length;
   const scores=H.map(e=>e.data.foodScore||0);
@@ -1095,14 +1347,14 @@ function renderHome(){
   const rec=H.slice(0,3);
   $('#homeRecent').innerHTML=rec.length?rec.map(rowHTML).join(''):`<div class="empty"><div class="em">🥗</div><div class="t">Nenhuma análise ainda</div><div class="d">Toque no botão verde para escanear seu primeiro rótulo</div></div>`;
   const tips=[
-    ['🥦','Leia sempre a lista de ingredientes','Quanto menor a lista e mais reconhecíveis os nomes, menos processado tende a ser o alimento.'],
-    ['🧂','Fique de olho no sódio','O limite diário é ~2000 mg. Um único produto pode passar de 40% disso.'],
-    ['🍬','Açúcar escondido','Xarope de glicose, maltodextrina e dextrose também são açúcares.'],
-    ['💪','Proteína sacia mais','Alimentos com boa proteína ajudam no controle da fome ao longo do dia.'],
-    ['⛔','Zero gordura trans','Prefira produtos com 0 g de gordura trans na tabela.']
+    ['leaf','Leia sempre a lista de ingredientes','Quanto menor a lista e mais reconhecíveis os nomes, menos processado tende a ser o alimento.'],
+    ['salt','Fique de olho no sódio','O limite diário é ~2000 mg. Um único produto pode passar de 40% disso.'],
+    ['cube','Açúcar escondido','Xarope de glicose, maltodextrina e dextrose também são açúcares.'],
+    ['dumbbell','Proteína sacia mais','Alimentos com boa proteína ajudam no controle da fome ao longo do dia.'],
+    ['alert','Zero gordura trans','Prefira produtos com 0 g de gordura trans na tabela.']
   ];
   const t=tips[new Date().getDate()%tips.length];
-  $('#tipEmoji').textContent=t[0];$('#tipTitle').textContent=t[1];$('#tipText').textContent=t[2];
+  $('#tipIcon').innerHTML=svgi(t[0]);$('#tipTitle').textContent=t[1];$('#tipText').textContent=t[2];
 }
 function rowHTML(e){
   const s=Math.round(e.data.foodScore||0);
@@ -1173,6 +1425,140 @@ function doClear(){state.history=[];save();closeModal();renderHome();renderProfi
 /* ============================================================
    INIT
    ============================================================ */
+/* ============================================================
+   SCAN CHOICE (câmera ou upload)
+   ============================================================ */
+function openScanChoice(){
+  showModal(`
+    <div class="grab"></div>
+    <h3>Analisar rótulo</h3>
+    <p class="sub">Como você quer enviar a tabela/lista de ingredientes?</p>
+    <div class="choice">
+      <button onclick="closeModal();openScanner()"><span class="ci">${svgi('camera')}</span><span><span class="ct">Escanear com a câmera</span><span class="cs">Tire uma foto agora</span></span></button>
+      <button onclick="closeModal();pickFile()"><span class="ci">${svgi('image')}</span><span><span class="ct">Enviar da galeria</span><span class="cs">JPG · PNG · HEIC · PDF</span></span></button>
+    </div>`);
+}
+
+/* ============================================================
+   META (objetivo + necessidades diárias)
+   ============================================================ */
+const GOAL_LABEL={emagrecimento:'emagrecimento',ganho:'ganho de massa'};
+function setGoal(g){state.meta.goal=g;saveMeta();renderMeta();}
+function metaHasData(){const m=state.meta;return m.altura>0&&m.peso>0&&m.pesoIdeal>0;}
+function computeMeta(){
+  const m=state.meta, p=state.profile;
+  const altura=+m.altura, peso=+m.peso, ideal=+m.pesoIdeal;
+  const age=+p.age||30;
+  const sexAdj = p.sex==='feminino'?-161 : p.sex==='masculino'?5 : -78;
+  const bmr = 10*peso + 6.25*altura - 5*age + sexAdj;
+  const tdee = bmr*1.4;
+  const target = Math.max(1200, Math.round(tdee + (m.goal==='emagrecimento'?-500:350)));
+  const water = (peso*35)/1000;
+  const protein = Math.round(peso*(m.goal==='ganho'?2.0:1.8));
+  const fatG = target*0.25/9;
+  const carbs = Math.max(0,Math.round((target - protein*4 - fatG*9)/4));
+  const fiber = Math.round(target/1000*14);
+  const diff = Math.abs(peso-ideal);
+  const dailyDelta = m.goal==='emagrecimento'?500:350;
+  const days = diff===0?0:Math.round(diff*7700/dailyDelta);
+  return {target,water,protein,carbs,fiber,days,diff};
+}
+function renderMeta(){
+  const m=state.meta;
+  $('#mAltura').value=m.altura||'';
+  $('#mPeso').value=m.peso||'';
+  $('#mPesoIdeal').value=m.pesoIdeal||'';
+  updateMetaResult();
+}
+function onMetaInput(){
+  const m=state.meta;
+  m.altura=$('#mAltura').value; m.peso=$('#mPeso').value; m.pesoIdeal=$('#mPesoIdeal').value;
+  saveMeta();
+  updateMetaResult();
+}
+function updateMetaResult(){
+  const m=state.meta;
+  // goal segment
+  const seg=$('#goalSeg');
+  seg.querySelector('[data-g="emagrecimento"]').innerHTML=svgi('down')+'Emagrecer';
+  seg.querySelector('[data-g="ganho"]').innerHTML=svgi('up')+'Ganhar massa';
+  seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===m.goal));
+
+  if(!metaHasData()){
+    $('#metaResult').innerHTML=`<div class="card" style="margin-top:16px;text-align:center;color:var(--muted)">
+      <div class="tip-ic" style="margin:0 auto 10px">${svgi('scale')}</div>
+      <div style="font-weight:700;color:var(--ink-2)">Preencha altura, peso e meta</div>
+      <div style="font-size:13px;margin-top:4px">Vamos calcular quanta água, proteína, carboidrato e fibra você precisa por dia.</div>
+    </div>`;
+    return;
+  }
+  const r=computeMeta();
+  const noProfile=!(state.profile.age&&state.profile.sex);
+  $('#metaResult').innerHTML=`
+    <div class="eta-card">
+      <div class="eta-ic">${svgi('clock')}</div>
+      <div><div class="big">${r.days===0?'Meta batida! 🎉':'~'+r.days+' dias'}</div>
+      <div class="lbl">${r.days===0?'Você já está no peso ideal':'para chegar a '+m.pesoIdeal+' kg ('+ (r.diff.toFixed ? r.diff.toFixed(1):r.diff) +' kg de diferença)'}</div></div>
+    </div>
+    <div class="section-title">Consumo diário recomendado</div>
+    <div class="target-grid">
+      <div class="target"><div class="ti" style="background:rgba(59,130,246,.14);color:#3B82F6">${svgi('droplet')}</div><div class="tv">${r.water.toFixed(1)}<small> L</small></div><div class="tl">Água</div></div>
+      <div class="target"><div class="ti" style="background:rgba(59,130,246,.14);color:#2563EB">${svgi('dumbbell')}</div><div class="tv">${r.protein}<small> g</small></div><div class="tl">Proteína</div></div>
+      <div class="target"><div class="ti" style="background:rgba(245,158,11,.16);color:#D97706">${svgi('wheat')}</div><div class="tv">${r.carbs}<small> g</small></div><div class="tl">Carboidratos</div></div>
+      <div class="target"><div class="ti" style="background:rgba(34,197,94,.16);color:#16A34A">${svgi('leaf')}</div><div class="tv">${r.fiber}<small> g</small></div><div class="tl">Fibras</div></div>
+    </div>
+    <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px">
+      <div class="tip-ic">${svgi('flame')}</div>
+      <div><div style="font-weight:800;font-size:16px">${r.target} kcal<span style="font-size:12px;color:var(--muted);font-weight:600"> / dia</span></div>
+      <div style="font-size:12.5px;color:var(--muted)">Meta calórica para ${GOAL_LABEL[m.goal]}</div></div>
+    </div>
+    ${noProfile?`<div class="meta-rec warn" style="margin-top:12px"><div class="ri">${svgi('alert')}</div><div><div class="mt">Para maior precisão</div><div class="md">Adicione <b>idade</b> e <b>sexo</b> em Perfil › Dados pessoais.</div></div></div>`:''}
+    <div style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5">Estimativas educativas (fórmula Mifflin-St Jeor). Não substituem orientação de nutricionista.</div>
+  `;
+}
+
+/* -------- recomendação do produto para a meta (tela de resultado) -------- */
+function parseServing(s){
+  const mm=String(s||'').replace(',','.').match(/([\d.]+)\s*(kg|g|ml|l|unidade|unidades|un)?/i);
+  if(!mm)return null;
+  let q=parseFloat(mm[1]); let u=(mm[2]||'g').toLowerCase();
+  const isUnit=u.startsWith('un');
+  if(u==='kg'||u==='l')q*=1000;
+  return {grams:q,isUnit};
+}
+function metaRecommendation(d){
+  if(!metaHasData()){
+    return `<div class="meta-rec warn"><div class="ri">${svgi('scale')}</div><div><div class="mt">Defina sua meta</div><div class="md">Preencha altura, peso e objetivo na aba <b>Meta</b> para ver quanto deste produto você pode comer por dia.</div></div></div>`;
+  }
+  const r=computeMeta();
+  const score=Math.round(d.foodScore||0);
+  const goalTxt=GOAL_LABEL[state.meta.goal];
+  const servKcal=+(d.nutrients&&d.nutrients.calories&&d.nutrients.calories.value)||0;
+  const serv=parseServing(d.servingSize);
+  const pct = score>=75?0.20 : score>=55?0.12 : score>=40?0.06 : 0;
+  // evitar
+  if(pct===0 || (state.meta.goal==='emagrecimento' && score<38)){
+    return `<div class="meta-rec bad"><div class="ri">${svgi('ban')}</div><div><div class="mt">Para a sua meta: evite este produto</div><div class="md">Considerando seu objetivo de <b>${goalTxt}</b> e a baixa qualidade nutricional (nota ${score}), o ideal é <b>não consumir</b> no dia a dia.</div></div></div>`;
+  }
+  const allowedKcal=r.target*pct;
+  const tone = pct>=0.12?'ok':'warn';
+  const ic = pct>=0.12?'check':'alert';
+  let msg;
+  if(servKcal<=0 || !serv){
+    msg = score>=70 ? `Pode entrar na sua rotina com <b>moderação</b> — cerca de 1 porção por dia.` : `Consuma com <b>parcimônia</b>, no máximo em pequenas quantidades.`;
+  } else if(serv.isUnit){
+    const units=allowedKcal/servKcal;
+    msg = units<1 ? `O ideal é <b>menos de 1 unidade por dia</b> (melhor reservar para ocasiões).` : `Consuma no máximo <b>${Math.floor(units)} unidade(s) por dia</b> dentro da sua meta.`;
+  } else {
+    const kcalPerG=servKcal/serv.grams;
+    let g=allowedKcal/kcalPerG;
+    g=g<10?Math.round(g):Math.round(g/5)*5;
+    const portions=(g/serv.grams);
+    msg = `Consuma no máximo <b>~${g} g por dia</b>${portions>=0.5?` (≈ ${portions.toFixed(1)}× a porção de ${serv.grams} g)`:''}.`;
+  }
+  return `<div class="meta-rec ${tone}"><div class="ri">${svgi(ic)}</div><div><div class="mt">Para a sua meta de ${goalTxt}</div><div class="md">${msg}</div></div></div>`;
+}
+
 applyTheme(localStorage.getItem(LS.theme)||'light');
 renderHome();
 // close scanner if user navigates away via back
