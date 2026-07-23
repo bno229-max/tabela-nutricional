@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, user-scalable=no" />
 <meta name="theme-color" content="#22C55E" />
-<title>NutriScan</title>
+<title>NutriScan — Analisador de Rótulos com IA</title>
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/png" href="icons/icon-192.png" />
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -888,24 +888,41 @@ async function callGemini(key,base64,mime){
     contents:[{parts:[{text:buildPrompt()},{inline_data:{mime_type:mime,data:base64}}]}],
     generationConfig:{temperature:0.4,responseMimeType:'application/json',maxOutputTokens:4096}
   };
-  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(!r.ok){
-    let msg='Erro '+r.status;
-    try{const j=await r.json();msg=(j.error&&j.error.message)||msg;}catch(e){}
-    if(r.status===400&&/API key/i.test(msg))msg='Chave inválida. Verifique em Perfil › Chave da IA.';
-    if(r.status===404)msg='Modelo não encontrado. Troque o modelo em Perfil › Chave da IA.';
-    if(r.status===429)msg='Limite de uso atingido. Tente novamente em instantes.';
+  for(let attempt=0; attempt<3; attempt++){
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.ok){
+      const j=await r.json();
+      const txt=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0].text;
+      if(!txt)throw new Error('A IA não retornou dados. Tente uma foto mais nítida.');
+      try{return JSON.parse(txt);}catch(e){const m=txt.match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error('Resposta da IA em formato inesperado.');}
+    }
+    // ---- error handling ----
+    let msg='Erro '+r.status, perDay=false, retry=8;
+    try{
+      const j=await r.json();
+      if(j.error){
+        msg=j.error.message||msg;
+        (j.error.details||[]).forEach(d=>{
+          if(d.violations)d.violations.forEach(v=>{ if(/PerDay/i.test(v.quotaId||''))perDay=true; });
+          if(d.retryDelay){const s=parseInt(d.retryDelay);if(!isNaN(s))retry=s;}
+        });
+      }
+    }catch(e){}
+    if(r.status===429){
+      if(perDay)throw new Error('Cota DIÁRIA gratuita do Gemini esgotada. Espere até amanhã (a cota zera) ou ative o faturamento no Google AI Studio. Dica: o modelo gemini-2.0-flash tem limite maior.');
+      if(attempt<2){
+        $('#analyzeStep').textContent='Limite por minuto — repetindo…';
+        $('#analyzeSub').textContent=`Nova tentativa em ${Math.min(retry,20)}s (aguarde)`;
+        await new Promise(res=>setTimeout(res, Math.min(retry,20)*1000));
+        continue;
+      }
+      throw new Error('Limite por minuto atingido. Aguarde ~60s e escaneie novamente (uma vez só). Se continuar, troque para gemini-2.0-flash em Perfil › Chave da IA.');
+    }
+    if(r.status===400&&/API key|invalid/i.test(msg))throw new Error('Chave inválida. Verifique em Perfil › Chave da IA.');
+    if(r.status===404)throw new Error('Modelo não encontrado. Troque o modelo em Perfil › Chave da IA.');
     throw new Error(msg);
   }
-  const j=await r.json();
-  const txt=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0].text;
-  if(!txt)throw new Error('A IA não retornou dados. Tente uma foto mais nítida.');
-  let parsed;
-  try{parsed=JSON.parse(txt);}catch(e){
-    const m=txt.match(/\{[\s\S]*\}/);
-    if(m)parsed=JSON.parse(m[0]); else throw new Error('Resposta da IA em formato inesperado.');
-  }
-  return parsed;
+  throw new Error('Não foi possível concluir. Tente novamente.');
 }
 
 /* ============================================================

@@ -1,5 +1,5 @@
 /* NutriScan service worker — app-shell cache (offline básico) */
-const CACHE = 'nutriscan-v1';
+const CACHE = 'nutriscan-v2';
 const ASSETS = [
   './',
   'index.html',
